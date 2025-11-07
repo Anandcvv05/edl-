@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Similarity (SSIM)</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Image Similarity</h1>
+    <p>Upload two images. The app computes SSIM similarity and shows a visual difference map.</p>
+
+    <form id="compare-form">
+      <div class="inputs">
+        <div class="input">
+          <label for="image1">Image 1</label>
+          <input type="file" id="image1" name="image1" accept="image/*" required />
+          <img id="preview1" class="preview" alt="Preview 1" />
+        </div>
+        <div class="input">
+          <label for="image2">Image 2</label>
+          <input type="file" id="image2" name="image2" accept="image/*" required />
+          <img id="preview2" class="preview" alt="Preview 2" />
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn">Compare</button>
+    </form>
+
+    <div id="result" class="result hidden">
+      <div class="score">
+        <span class="label">Similarity (SSIM):</span>
+        <span id="score-text">—</span>
+      </div>
+      <div class="diff">
+        <span class="label">Difference Map:</span>
+        <img id="diff-img" alt="Difference Map" />
+      </div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
